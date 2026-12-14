@@ -1,0 +1,7 @@
+cosign.key
+*.key
+*.pem
+.env
+*.token
+vault-keys*
+vault-init*
