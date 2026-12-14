@@ -1,0 +1,8 @@
+
+Verification for ghcr.io/arotech23/monitor-backend@sha256:bf727be578e4d79827969462206e7cffd1473a6957ebe943079a83932f2f3802 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+
+[{"critical":{"identity":{"docker-reference":"ghcr.io/arotech23/monitor-backend@sha256:bf727be578e4d79827969462206e7cffd1473a6957ebe943079a83932f2f3802"},"image":{"docker-manifest-digest":"sha256:bf727be578e4d79827969462206e7cffd1473a6957ebe943079a83932f2f3802"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}},{"critical":{"identity":{"docker-reference":"ghcr.io/arotech23/monitor-backend@sha256:bf727be578e4d79827969462206e7cffd1473a6957ebe943079a83932f2f3802"},"image":{"docker-manifest-digest":"sha256:bf727be578e4d79827969462206e7cffd1473a6957ebe943079a83932f2f3802"},"type":"https://slsa.dev/provenance/v1"},"optional":{}}]
