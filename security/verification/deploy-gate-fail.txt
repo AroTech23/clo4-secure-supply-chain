@@ -1,0 +1,3 @@
+--- fake digest ---
+FAIL  monitor-backend
+exit code: 1

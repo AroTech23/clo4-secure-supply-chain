@@ -1,0 +1,6 @@
+--- real digests ---
+PASS  monitor-backend
+PASS  monitor-agent
+PASS  monitor-frontend
+PASS  monitor-ws-gateway
+exit code: 0
