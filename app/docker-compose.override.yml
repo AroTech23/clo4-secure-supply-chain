@@ -1,0 +1,13 @@
+services:
+  postgres:
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  agent:
+    depends_on: !override
+      postgres:
+        condition: service_healthy
+  frontend:
+    healthcheck:
+      test: !override ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/_health >/dev/null"]
+volumes:
+  pgdata:
