@@ -8,6 +8,8 @@ on:
 permissions:
   contents: read
   packages: write
+  id-token: write
+  attestations: write
 
 jobs:
   build-sbom-push:
@@ -58,6 +60,19 @@ jobs:
             ghcr.io/arotech23/monitor-${{ matrix.service }}:${{ github.sha }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
+
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@v4
+
+      - name: Sign image by digest (keyless)
+        run: cosign sign --yes "ghcr.io/arotech23/monitor-${{ matrix.service }}@${{ steps.push.outputs.digest }}"
+
+      - name: Generate build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-name: ghcr.io/arotech23/monitor-${{ matrix.service }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
 
       - name: Record image digest
         run: echo "monitor-${{ matrix.service }} ${{ steps.push.outputs.digest }}" >> "$GITHUB_STEP_SUMMARY"
