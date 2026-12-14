@@ -1,0 +1,42 @@
+name: secure-pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-sbom:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [backend, agent, ws-gateway, frontend]
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          context: app/${{ matrix.service }}
+          load: true
+          push: false
+          tags: monitor-${{ matrix.service }}:ci
+
+      - name: Generate SBOM (SPDX JSON)
+        uses: anchore/sbom-action@v0
+        with:
+          image: monitor-${{ matrix.service }}:ci
+          format: spdx-json
+          output-file: monitor-${{ matrix.service }}-sbom.spdx.json
+          upload-artifact: false
+
+      - name: Store SBOM as build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbom-${{ matrix.service }}
+          path: monitor-${{ matrix.service }}-sbom.spdx.json
