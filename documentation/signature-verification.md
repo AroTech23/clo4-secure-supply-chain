@@ -33,3 +33,13 @@ Verification before deployment stops two cases: an image that nobody signed, and
 - Cosign wrote each signing event to the public Sigstore transparency log. The log holds the image digest and the signature, no secrets.
 - Signing was done manually from a workstation for this lab. The CI signing stage is added in the next step.
 - Key based signing depends on keeping cosign.key safe. If it leaks, an attacker can sign images that pass verification. Keyless signing with the CI OIDC identity avoids a long lived private key and is the better choice for production.
+
+## Keyless signing in CI
+
+The workflow also signs every image by digest in CI, using Cosign with the workflow's OIDC identity (Sigstore keyless signing). No private key file is involved. Verification checks the identity instead of a public key:
+
+cosign verify --certificate-identity-regexp "^https://github.com/AroTech23/clo4-secure-supply-chain/" --certificate-oidc-issuer https://token.actions.githubusercontent.com IMAGE@DIGEST
+
+For monitor-backend at digest sha256:bf727be578e4d79827969462206e7cffd1473a6957ebe943079a83932f2f3802 the verification passed: the claims were validated, the transparency log record was verified offline, and the signing certificate chained to a trusted authority. The output is in security/verification/keyless-verify-backend.txt.
+
+The manual key based signatures from the first part cover the images built in the first workflow run. The CI signatures cover the images built later. A tag that moves does not affect either, because both are tied to digests.

@@ -3,6 +3,9 @@ name: secure-pipeline
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'documentation/**'
+      - 'security/**'
   workflow_dispatch:
 
 permissions:
