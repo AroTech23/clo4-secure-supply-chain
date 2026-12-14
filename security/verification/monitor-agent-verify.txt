@@ -1,0 +1,8 @@
+
+Verification for ghcr.io/arotech23/monitor-agent@sha256:b6b3581664fc74b1016f048365e31e4208e93200cabeaa6342014434fdf2373c --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The signatures were verified against the specified public key
+
+[{"critical":{"identity":{"docker-reference":"ghcr.io/arotech23/monitor-agent@sha256:b6b3581664fc74b1016f048365e31e4208e93200cabeaa6342014434fdf2373c"},"image":{"docker-manifest-digest":"sha256:b6b3581664fc74b1016f048365e31e4208e93200cabeaa6342014434fdf2373c"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}}]
